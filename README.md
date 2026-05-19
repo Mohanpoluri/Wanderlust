@@ -1,7 +1,7 @@
 # Wanderlust 🌍
 
 ![Wanderlust Banner](https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80) 
-*(Note: You can replace this banner image with an actual screenshot of your home page)*
+
 
 **Live Demo:** [https://wanderlust-8egv.onrender.com/](https://wanderlust-8egv.onrender.com/)
 
