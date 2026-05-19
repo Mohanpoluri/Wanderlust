@@ -1,0 +1,69 @@
+<nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
+  <div class="container">
+    <!-- Logo -->
+
+    <a class="navbar-brand fw-bold fs-3 text-danger" href="/">
+      <i class="fa-regular fa-compass"></i> Wanderlust
+    </a>
+
+    <!-- Toggle -->
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Content -->
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <!-- Left Links -->
+
+      <div class="navbar-nav mx-auto gap-3">
+        <a class="nav-link fw-semibold" href="/listings"> Home </a>
+
+        <a class="nav-link fw-semibold" href="/listings/new"> Add Listing </a>
+      </div>
+      <!-- Search Bar -->
+
+<div class="nav-search mx-4">
+  <form class="d-flex search-form" role="search">
+
+    <input
+      class="form-control search-input"
+      type="search"
+      placeholder="Search destinations"
+      aria-label="Search"
+    />
+
+    <button class="search-btn " type="submit">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Search</span>
+    </button>
+
+  </form>
+</div>
+
+      <!-- Right Buttons -->
+
+      <!-- Right Buttons -->
+
+      <div class="d-flex gap-2">
+        <% if(!currUser){ %>
+
+        <a class="login-btn" href="/login"> Login </a>
+
+        <a class="signup-btn" href="/signup"> Sign Up </a>
+
+        <% } else { %>
+
+        <a class="logout-btn" href="/logout"> Logout </a>
+
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

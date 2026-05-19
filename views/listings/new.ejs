@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Wanderlust - New Listing</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <!-- Font Awesome -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <!-- Favicon -->
+
+    <link rel="icon" href="/icon.png" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+
+    <%- include("../includes/navbar.ejs") %>
+
+    <!-- Flash -->
+
+    <%- include("../includes/flash.ejs") %>
+
+    <!-- Form Section -->
+
+    <div class="new-listing">
+      <div class="new-listing-form">
+        <h2 id="add-new-h2">Add New Place</h2>
+
+        <p class="form-subtitle">Fill in the details to create your listing</p>
+
+        <form
+          action="/listings/new"
+          method="POST"
+          enctype="multipart/form-data"
+          novalidate
+          class="needs-validation"
+        >
+          <div class="row">
+            <!-- Title -->
+
+            <div class="col-12 mb-3">
+              <label for="title" class="form-label"> Title* </label>
+
+              <input
+                type="text"
+                id="title"
+                name="listing[title]"
+                class="form-control"
+                required
+              />
+
+              <div class="invalid-feedback">Title is required</div>
+            </div>
+
+            <!-- Description -->
+
+            <div class="col-12 mb-3">
+              <label for="description" class="form-label"> Description* </label>
+
+              <textarea
+                id="description"
+                name="listing[description]"
+                class="form-control"
+                rows="4"
+                required
+              ></textarea>
+
+              <div class="invalid-feedback">Description is required</div>
+            </div>
+            <!-- Image -->
+
+            <!-- Image Upload -->
+
+            <div class="col-12 mb-3">
+              <label for="image" class="form-label"> Image File* </label>
+
+              <input
+                type="file"
+                id="image"
+                name="listing[image]"
+                class="form-control"
+                required
+              />
+
+              <div class="invalid-feedback">Image file required</div>
+            </div>
+            
+
+            <!-- Location -->
+
+            <div class="col-md-6 mb-3">
+              <label for="location" class="form-label"> Location* </label>
+
+              <input
+                type="text"
+                id="location"
+                name="listing[location]"
+                class="form-control"
+                required
+              />
+
+              <div class="invalid-feedback">Location required</div>
+            </div>
+
+            <!-- Country -->
+
+            <div class="col-md-6 mb-3">
+              <label for="country" class="form-label"> Country* </label>
+
+              <input
+                type="text"
+                id="country"
+                name="listing[country]"
+                class="form-control"
+                required
+              />
+
+              <div class="invalid-feedback">Country required</div>
+            </div>
+          </div>
+          <!-- Price -->
+
+            <div class="col-md-12 mb-3">
+              <label for="price" class="form-label"> Price (₹)* </label>
+
+              <input
+                type="number"
+                id="price"
+                name="listing[price]"
+                class="form-control"
+                min="0"
+                required
+              />
+
+              <div class="invalid-feedback">Enter price</div>
+            </div>
+
+          <div class="d-grid mt-4">
+            <button class="btn btn-primary btn-lg">Create Listing</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+      <div class="f-info">
+        <div class="f-info-socials">
+          <i class="fa-brands fa-square-facebook"></i>
+
+          <i class="fa-brands fa-square-instagram"></i>
+
+          <i class="fa-brands fa-square-linkedin"></i>
+        </div>
+
+        <div>&copy; Wanderlust Private Limited</div>
+
+        <div class="f-info-links">
+          <a href="/privacy"> Privacy </a>
+
+          <a href="/terms"> Terms </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>View Listing</title>
+    <!-- Mapbox CSS -->
+
+<link
+  href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css"
+  rel="stylesheet"
+/>
+
+    <!-- Google Font -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <link rel="stylesheet" href="/css/rating.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+
+    <%- include("../includes/navbar.ejs") %>
+
+    <!-- Flash -->
+
+    <%- include("../includes/flash.ejs") %>
+    <script> const listing=<%- JSON.stringify(list)%></script>
+
+    <!-- Listing Details -->
+
+    <div class="view-container">
+      <h3> <%= list.title %> </h3>
+
+      <i> Hosted by <%= list.owner.username %> </i>
+
+      <img src="<%= list.image.url %>" id="per_img" alt="Image" />
+
+      <h4 class="listing-description">
+  <%= list.description %>
+</h4>
+
+      <h4>
+        <b> ₹<%= list.price.toLocaleString("en-IN") %>/night </b>
+      </h4>
+
+      <h3> <%= list.location %>, <%= list.country %> </h3>
+
+      <!-- Edit/Delete -->
+
+      <% if( currUser && currUser._id.equals( list.owner._id ) ) { %>
+
+      <div class="view-buttons">
+        <a href="/listings/<%= list._id %>/edit">
+          <button> Edit </button>
+        </a>
+
+        <form action="/listings/<%= list._id %>?_method=DELETE" method="POST">
+          <button> Delete </button>
+        </form>
+      </div>
+
+      <% } %>
+    </div>
+    <!-- MAP SECTION -->
+
+<div class="container mt-4">
+  <h3> Where you'll be </h3>
+
+  <div
+    id="map"
+    style="
+      height: 400px;
+      width: 100%;
+      border-radius: 1rem;
+      margin-top: 1rem;
+    "
+  ></div>
+</div>
+
+
+
+   
+
+    <!-- Reviews Section -->
+
+    <div class="container mt-4">
+      <div class="row">
+        <!-- LEFT : ADD REVIEW -->
+
+        <% if(currUser) { %>
+
+        <div class="col-md-5">
+          <div class="review-container">
+            <h4> Add Review </h4>
+
+            <form
+              action="/listings/<%= list._id %>/reviews"
+              method="POST"
+              class="review-form needs-validation"
+              
+              novalidate
+            >
+              <!-- Stars -->
+
+              <fieldset class="starability-slot mb-4">
+                <legend> Give Rating </legend>
+
+                <input
+                  type="radio"
+                  id="no-rate"
+                  class="input-no-rate"
+                  name="rating"
+                  value="0"
+                  checked
+                  aria-label="No rating."
+                />
+
+                <input type="radio" id="first-rate1" name="rating" value="1" />
+
+                <label for="first-rate1" title="Terrible"> 1 star </label>
+
+                <input type="radio" id="first-rate2" name="rating" value="2" />
+
+                <label for="first-rate2" title="Not good"> 2 stars </label>
+
+                <input type="radio" id="first-rate3" name="rating" value="3" />
+
+                <label for="first-rate3" title="Average"> 3 stars </label>
+
+                <input type="radio" id="first-rate4" name="rating" value="4" />
+
+                <label for="first-rate4" title="Very good"> 4 stars </label>
+
+                <input type="radio" id="first-rate5" name="rating" value="5" />
+
+                <label for="first-rate5" title="Amazing"> 5 stars </label>
+              </fieldset>
+
+              <!-- Comment -->
+
+              <div class="mb-3">
+                <label class="form-label"> Review </label>
+
+                <textarea
+                  name="comment"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Enter your comments here..."
+                  required
+                ></textarea>
+
+                <div class="invalid-feedback"> Please write a review </div>
+              </div>
+
+              <button class="btn btn-primary"> Submit </button>
+            </form>
+          </div>
+        </div>
+
+        <% } %>
+
+        <!-- RIGHT : ALL REVIEWS -->
+
+        <div class="col-md-7">
+          <h4> All Reviews </h4>
+
+          <% if( !list.reviews || list.reviews.length===0 ) { %>
+
+          <p> No reviews yet </p>
+
+          <% } else { %> <% list.reviews.forEach(review=> { %>
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5> @<%= review.author.username %> </h5>
+
+              <h6 class="review-stars">
+                <% for(let i = 1; i <= 5; i++) { %> <% if(i <= review.rating) {
+                %>
+
+                <i class="fa-solid fa-star text-warning"></i>
+
+                <% } else { %>
+
+                <i class="fa-regular fa-star text-warning"></i>
+
+                <% } %> <% } %>
+              </h6>
+              <p> <%= review.comment %> </p>
+
+              <small> <%= review.createdAt.toDateString() %> </small>
+
+              <!-- Delete Review -->
+
+              <% if( currUser && currUser._id.equals( review.author._id ) ) { %>
+
+              <form
+                class="mt-3"
+                method="POST"
+                action="/listings/<%= list._id %>/reviews/<%= review._id %>?_method=DELETE"
+              >
+                <button class="btn btn-sm btn-dark"> Delete </button>
+              </form>
+
+              <% } %>
+            </div>
+          </div>
+
+          <% }) %> <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+      <div class="f-info">
+        <div class="f-info-socials">
+          <i class="fa-brands fa-square-facebook"></i>
+
+          <i class="fa-brands fa-square-instagram"></i>
+
+          <i class="fa-brands fa-square-linkedin"></i>
+        </div>
+
+        <div> &copy; Wanderlust Private Limited </div>
+
+        <div class="f-info-links">
+          <a href="/privacy"> Privacy </a>
+
+          <a href="/terms"> Terms </a>
+        </div>
+      </div>
+    </footer>
+
+    
+
+    
+    <!-- Mapbox JS -->
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+
+<script>
+  const mapToken = "<%= mapToken %>";
+</script>
+
+<script src="/js/map.js"></script>
+
+<!-- JS -->
+<script src="/js/script.js"></script>
+</body>
+</html>
